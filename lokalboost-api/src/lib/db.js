@@ -128,6 +128,8 @@ for (const [kolom, def] of [
 ]) {
   tambahKolomBila('video', kolom, def)
 }
+tambahKolomBila('sengketa', 'video_id', 'TEXT')
+
 // Biaya pasang kampanye memakai tabel pembayaran yang sama dengan setor Rekber.
 // Indeksnya dibuat di sini, bukan di schema.sql: di basis data lama kolomnya
 // baru ada setelah baris tambahKolomBila ini.

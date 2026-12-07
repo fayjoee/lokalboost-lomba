@@ -423,6 +423,10 @@ CREATE TABLE IF NOT EXISTS sengketa (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   kampanye_id TEXT NOT NULL REFERENCES kampanye(id) ON DELETE CASCADE,
   pengaju_id  TEXT NOT NULL REFERENCES pengguna(id) ON DELETE CASCADE,
+  -- Video yang disengketakan (opsional). Diisi khusus untuk kategori
+  -- 'video_tidak_sesuai_brief' supaya kartu Laporan Verifikasi (AWS) bisa
+  -- tampil langsung di halaman Dispute sebagai bukti terstruktur.
+  video_id    TEXT REFERENCES video(id) ON DELETE SET NULL,
   kategori    TEXT NOT NULL,
   alasan      TEXT NOT NULL,
   bukti       TEXT,
