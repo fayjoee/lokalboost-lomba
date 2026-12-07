@@ -11,7 +11,7 @@ import { BATAS_TRANSKRIP_BYTE, prosesSuaraVideo } from '../services/ai.js'
 import { kirimNotifikasi } from '../services/notifikasi.js'
 import { periksaBagian } from '../services/moderasi-kampanye.js'
 import { bacaVideo, hapusVideo, jenisVideo, simpanVideo, tautanVideo } from '../lib/penyimpanan-video.js'
-import { MIME_VIDEO_AWS, cloudfrontSignedUrl, hapusObject, headObject, presignUpload, s3Aktif } from '../services/aws.js'
+import { MIME_VIDEO_AWS, hapusObject, headObject, presignUpload, s3Aktif, tautanPutar } from '../services/aws.js'
 import { jalankanVerifikasi, laporanVideo, verifikasiAktif } from '../services/verifikasi-video.js'
 import { adalahPeserta } from '../services/reward.js'
 import { prosesPembayaran } from '../services/escrow.js'
@@ -260,8 +260,8 @@ rutaVideo.get(
     const v = db.prepare('SELECT * FROM video WHERE id = ?').get(req.params.id)
     if (!v || !bolehLihatSemua(req.pengguna, v)) throw galat404('Video tidak ditemukan.')
     if (!v.s3_key) throw galat409('Video ini tidak disimpan di AWS.')
-    const url = await cloudfrontSignedUrl(v.s3_key)
-    if (!url) throw galat409('CloudFront belum diatur (AWS_CLOUDFRONT_DOMAIN, key pair).')
+    const url = await tautanPutar(v.s3_key)
+    if (!url) throw galat409('Penyimpanan AWS belum diatur (AWS_S3_BUCKET).')
     res.json({ url })
   }),
 )

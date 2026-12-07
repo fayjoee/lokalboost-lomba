@@ -154,6 +154,27 @@ export function cloudfrontSignedUrl(key) {
   )
 }
 
+/**
+ * URL pemutaran video private. CloudFront dipakai bila dikonfigurasi;
+ * tanpa CloudFront (mis. Learner Lab yang tidak punya distribusi) kita
+ * memakai presigned GET S3 berumur pendek — bucket tetap private dan
+ * tautan tidak bisa dipakai selamanya.
+ */
+export async function tautanPutar(key) {
+  if (!key) return null
+  const cloudfront = await cloudfrontSignedUrl(key)
+  if (cloudfront) return cloudfront
+  if (!s3Aktif()) return null
+
+  const { GetObjectCommand } = await import('@aws-sdk/client-s3')
+  const { getSignedUrl } = await import('@aws-sdk/s3-request-presigner')
+  return getSignedUrl(
+    await klienS3(),
+    new GetObjectCommand({ Bucket: config.aws.s3Bucket, Key: key }),
+    { expiresIn: config.aws.umurTautanDetik },
+  )
+}
+
 // ---------------------------------------------------------------------
 //  F2 — Transcribe + Rekognition Video
 // ---------------------------------------------------------------------
