@@ -37,6 +37,16 @@ export const config = {
     token: process.env.TURSO_AUTH_TOKEN || process.env.LIBSQL_AUTH_TOKEN || '',
   },
 
+  /**
+   * Supabase (Postgres) sebagai basis data, alternatif dari Turso/SQLite.
+   * Kosong = backend memakai SQLite/Turso seperti biasa. Diisi = seluruh
+   * lapisan DB berjalan di Postgres lewat jembatan sinkron (lib/db.js),
+   * sehingga 33 berkas pemanggil `db.prepare()` tidak perlu diubah.
+   */
+  supabase: {
+    dbUrl: process.env.SUPABASE_DB_URL || process.env.DATABASE_URL || '',
+  },
+
   /** Berkas basis data. ":memory:" dipakai oleh berkas tes. */
   dbPath: process.env.DB_PATH || path.join(AKAR, 'lokalboost.db'),
 
