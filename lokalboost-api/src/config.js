@@ -346,6 +346,8 @@ export const config = {
     regionAnalisis: process.env.AWS_REGION_ANALISIS || process.env.AWS_REGION || 'ap-southeast-1',
     accessKeyId: process.env.AWS_ACCESS_KEY_ID || '',
     secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY || '',
+    /** Wajib untuk kredensial sementara (mis. AWS Academy Learner Lab / STS). */
+    sessionToken: process.env.AWS_SESSION_TOKEN || '',
     s3Bucket: process.env.AWS_S3_BUCKET || '',
     cloudfrontDomain: process.env.AWS_CLOUDFRONT_DOMAIN || '',
     cloudfrontKeyPairId: process.env.AWS_CLOUDFRONT_KEY_PAIR_ID || '',

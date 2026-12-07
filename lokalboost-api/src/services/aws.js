@@ -32,7 +32,11 @@ import { buatId } from '../lib/util.js'
 
 const kredensial = () =>
   config.aws.accessKeyId && config.aws.secretAccessKey
-    ? { accessKeyId: config.aws.accessKeyId, secretAccessKey: config.aws.secretAccessKey }
+    ? {
+        accessKeyId: config.aws.accessKeyId,
+        secretAccessKey: config.aws.secretAccessKey,
+        ...(config.aws.sessionToken ? { sessionToken: config.aws.sessionToken } : {}),
+      }
     : undefined
 
 /** F1 aktif: bucket S3 sudah diatur. */
