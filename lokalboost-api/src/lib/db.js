@@ -111,6 +111,8 @@ const adaStatusLama = db.prepare("SELECT 1 FROM kampanye WHERE status IN ('terbu
 if (adaStatusLama) db.prepare("UPDATE kampanye SET status = 'berjalan' WHERE status IN ('terbuka','mencari_kreator')").run()
 for (const [kolom, def] of [
   ['sumber', "TEXT NOT NULL DEFAULT 'unggah'"],
+  ['s3_key', 'TEXT'],
+  ['ukuran_byte', 'INTEGER'],
   ['url', 'TEXT'],
   ['platform', 'TEXT'],
   ['platform_id', 'TEXT'],
